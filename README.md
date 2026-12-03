@@ -2,6 +2,10 @@
 
 Inventory-aware B2B quotation and negotiation agent. Built with Python, Gemini, LangGraph, SQLite, Streamlit and ReportLab.
 
+## 🚀 Live Demo
+
+🌐 **[View Live Project](https://quotepilot-ai-suryakiran-m.streamlit.app/)**
+
 ## Run locally
 Use Python 3.12 or 3.13 in a fresh environment (other versions may work).
 
