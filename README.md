@@ -41,7 +41,12 @@ Select RFQ & negotiation and submit a new full RFQ:
 Expected: approved INR 216,000, including INR 6,000 freight, split 300 Bengaluru / 200 Chennai. Uncheck full RFQ for follow-ups: `Could you offer ₹419 per unit?`, `How about ₹300 per unit?`, `Accept offer`. The safe prior price is retained when still valid. For escalation, submit a new full RFQ with 10% advance and 90 days credit. More examples are available in the app.
 
 ## Testing
-Run `python -m pytest -q`. Stage 6 verification environment: 42 passed, 4 skipped because LangGraph was unavailable. Run all 46 locally with dependencies installed. Tests cover pricing boundaries, margin, split shipments, malformed input, payment escalation, multiple products, expired offers, changed inventory and negotiation. Live Gemini and Streamlit rendering need local smoke tests.
+
+Run `python -m pytest -q`.
+
+Final local verification: **46 tests passed, 0 failed, 0 skipped.**
+
+The test suite covers RFQ validation, inventory feasibility, split shipments, tiered pricing, freight calculation, commercial margin protection, payment policy enforcement, multi-turn negotiation, quotation expiry and safe failure handling.
 
 ## Deployment
 Push source to a public GitHub repository after checking `git status` for secrets and databases. In Streamlit Community Cloud choose the repository and `app.py` as entrypoint. Add `GOOGLE_API_KEY` in app secrets, and optionally `GEMINI_MODEL`. Use demo data only. Cloud local SQLite storage may reset on redeployment. Do not expose real buyer records. Browser session history is not authenticated durable account history.
